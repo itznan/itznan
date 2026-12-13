@@ -25,6 +25,30 @@ Currently working on: **Linux systems, low-level tooling & kernel utilities**
 
 ## Some things I've built
 
+**netswitch**  
+A minimal Windows 11 desktop and system tray utility built with Rust, Tauri v2, and vanilla ES modules to inspect network adapters and control active internet routes. Enumerates interfaces via WMI (`MSFT_NetAdapter`) and Win32 IP Helper (`GetBestInterfaceEx`), switches default traffic priorities with `SetIpInterfaceEntry`, toggles adapter states, renews DHCP leases, flushes DNS caches, and streams live Ookla Speedtest CLI metrics.  
+Explore on [GitHub](https://github.com/itznan/netswitch)
+
+**prism-mcp**  
+A local stdio Model Context Protocol (MCP) server for Prism Launcher built in TypeScript on Node 20+. Implements `FileAdapter`, `CliAdapter`, and `WebAdapter` to manage instances, mods, resource/shader/data packs, worlds (`level.dat`), logs, `.mrpack` exports, and detached launches, plus Modrinth v2 and `meta.prismlauncher.org` lookups with SHA-512/SHA-1 verification.  
+Explore on [GitHub](https://github.com/itznan/prism-mcp)
+
+**metrowin**  
+A Windows YouTube Music client featuring a native WebView2 Dynamic Island overlay (`MetroWinIsland` via `tao` + `wry`) backed by a Rust host (`metro-host`) adapted from Metrolist over NDJSON-RPC. Includes a morphing player with cover-art caching and global media shortcuts, `MetroDb` SQLite persistence for queues/history/liked tracks, synced LRC lyrics, and local `yt-dlp` audio caching.  
+Explore on [GitHub](https://github.com/itznan/metrowin)
+
+**comix-downloader**  
+A Python CLI and local FastAPI server for Comix mirrors (`comix.li`, `comix.st`, `comix.ws`) featuring interactive search, trending feeds, and account reading-list sync. Supports scanlation group selection, high-speed `aria2c` and multithreaded image fetching, `ComicInfo.xml` metadata and cover embedding, and automated compilation into `.cbz`, `.epub`, and `.pdf` archives.  
+Explore on [GitHub](https://github.com/itznan/comix-downloader)
+
+**EverythingMoeAPI**  
+An unofficial stateless Python scraper client and FastAPI web service for [everythingmoe.com](https://everythingmoe.com/) with Pydantic-validated JSON schemas. Exposes endpoints for 26+ ranked categories, tag/genre filtering, mirror and review lookups, guides, community discussion threads, `/graveyard` dead-site tracking, and 2,500+ historical changelogs.  
+Explore on [GitHub](https://github.com/itznan/EverythingMoeAPI)
+
+**mind-metric**  
+A zero-shot, privacy-first student retention analytics platform built with Python, Node.js, Plotly, and local Ollama (`qwen2.5:3b`) for HacXLerate 2026. Combines deterministic behavioral rules with local LLM reasoning for explainable dropout risk scoring, longitudinal academic velocity timelines, cohort vulnerability views, and real-time student surveys with zero custom training or cloud PII exposure.  
+Explore on [GitHub](https://github.com/itznan/mind-metric)
+
 **nanaccel**  
 A lightweight, high-performance GPU-accelerated video decoder, encoder, and shader processing engine built in Rust. Leverages pure Direct3D 11 / DXGI Desktop Duplication and NVIDIA NVDEC/NVENC hardware pipelines for zero-copy processing, dynamic runtime HLSL pixel shader injection, 60 FPS real-time desktop recording, and native audio DSP.  
 Explore on [GitHub](https://github.com/itznan/nanaccel)
@@ -46,7 +70,7 @@ A modular multi-agent coordination protocol and CLI for autonomous AI coding age
 Explore on [GitHub](https://github.com/itznan/naantree)
 
 **comixapi**  
-A high-performance FastAPI REST API & scraper service for manga, manhwa & webtoons. Features a decoupled asynchronous Playwright session daemon, persistent browser state management to seamlessly resolve Cloudflare challenges, dynamic TLS fingerprint impersonation via `curl_cffi`, CORS/CORP media proxies, and automated format compilers (`.cbz` with `ComicInfo.xml`, `.epub`, `.pdf`).  
+A high-performance FastAPI REST API & scraper service for Comix mirrors (`comix.li`, `comix.st`, `comix.ws`), ready for Docker deployment. Uses an embedded Node.js VM bridge (`comix_signer.js`) for request signing and `x-enc` payload decryption, SSRF-hardened CORS/CORP `/api/image` proxies, user-supplied cookie session support, SFW filtering, and automated format compilers (`.cbz` with `ComicInfo.xml`, `.epub`, `.pdf`).  
 Explore on [GitHub](https://github.com/itznan/comixapi)
 
 **fanrgbmpgb550**  
@@ -77,8 +101,8 @@ Explore on [GitHub](https://github.com/itznan/locsim)
 ## Tech Stack
 
 - **Languages:** Rust, Go, Python, C/C++, C#, TypeScript, JavaScript, Kotlin, SQL, Bash
-- **Systems & Hardware:** Linux (POSIX, sysfs, systemd), Win32 API, IOCP / IoRing, DirectX 11 / DXGI, NVENC / NVDEC, WASAPI, Android ADB, Super I/O & SMBus, HID / Hardware I/O
-- **Frameworks & Web:** FastAPI, Node.js, React, Tailwind CSS, Jetpack Compose, REST APIs
+- **Systems & Hardware:** Linux (POSIX, sysfs, systemd), Win32 API, WMI / IP Helper, IOCP / IoRing, DirectX 11 / DXGI, NVENC / NVDEC, WASAPI, Android ADB, Super I/O & SMBus, HID / Hardware I/O
+- **Frameworks & Web:** Tauri, WebView2, FastAPI, Node.js, React, Tailwind CSS, Jetpack Compose, REST APIs
 - **Tooling & Workflows:** Git, Linux/Bash, Docker, PowerShell, Model Context Protocol (MCP), AI agent orchestration & prompt architecture
 
 ---
